@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-muted: #F3F1EC;
+  --ink: #111214;
+  --ink-secondary: #52555A;
+  --ink-muted: #767A82;
+  --border: rgba(17, 18, 20, 0.09);
+  --border-strong: rgba(17, 18, 20, 0.16);
+  --accent: #B84226;
+  --accent-hover: #9E371E;
+  --accent-soft: rgba(184, 66, 38, 0.09);
+  --forest: #0F5C48;
+  --forest-soft: rgba(15, 92, 72, 0.09);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-card: 0 1px 2px rgba(17, 18, 20, 0.04), 0 8px 24px -12px rgba(17, 18, 20, 0.08);
+  --shadow-frame: 0 24px 64px -24px rgba(17, 18, 20, 0.18), 0 0 0 1px rgba(17, 18, 20, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(17, 18, 20, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 18, 20, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hairline-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
