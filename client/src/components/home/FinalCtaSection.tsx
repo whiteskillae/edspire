@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 export function FinalCtaSection() {
   return (
-    <section className="bg-[var(--background)] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-[#171717] px-6 py-16 text-center text-white sm:px-12 lg:py-24">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-white/80">
           <span className="h-1.5 w-1.5 rounded-full bg-[#a8d946]" />

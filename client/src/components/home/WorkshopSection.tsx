@@ -57,7 +57,7 @@ const PLANS = [
 
 export function WorkshopSection() {
   return (
-    <section id="pricing" className="border-t border-[var(--border)] bg-[var(--background)] py-20 lg:py-28">
+    <section id="pricing" className="border-t border-[var(--border)] py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--subtle)]">

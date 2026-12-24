@@ -33,7 +33,7 @@ const STEPS = [
 
 export function LearningJourneySection() {
   return (
-    <section id="how-it-works" className="bg-[var(--background)] py-20 lg:py-28">
+    <section id="how-it-works" className="py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--subtle)]">

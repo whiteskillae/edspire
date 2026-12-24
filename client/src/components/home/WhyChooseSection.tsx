@@ -11,7 +11,7 @@ const TOOLS = [
 
 export function WhyChooseSection() {
   return (
-    <section className="border-y border-[var(--border)] bg-[var(--surface)] py-12">
+    <section className="border-y border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-[2px] py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="text-center font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--subtle)] mb-6">
           Core tools &amp; filmmaking disciplines covered across foundation tracks
