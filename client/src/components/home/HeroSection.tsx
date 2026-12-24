@@ -5,7 +5,7 @@ import { LayoutGroup, motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { TextRotate } from "@/components/ui/text-rotate";
 import Floating, { FloatingElement } from "@/components/ui/parallax-floating";
-import { DappledLight } from "@/components/ui/dappled-light";
+import { SynapticShift } from "@/components/ui/synaptic-shift";
 
 const HERO_IMAGES = [
   {
@@ -33,8 +33,8 @@ const HERO_IMAGES = [
 export function HeroSection() {
   return (
     <section className="relative flex min-h-[calc(100vh-68px)] w-full flex-col items-center justify-center overflow-hidden bg-[var(--background)] px-4 py-24">
-      {/* Swaying dappled sunlight background */}
-      <DappledLight />
+      {/* Light-theme Synaptic Shift neural tendrils background */}
+      <SynapticShift />
 
       {/* Mouse-parallax floating editorial photography */}
       <Floating sensitivity={-0.55} className="pointer-events-none h-full">
