@@ -1,48 +1,52 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { GENERAL_FAQS } from "@/data/academy";
 
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="bg-[var(--background)] py-20 lg:py-28">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 lg:grid-cols-12 lg:px-10">
-        <div className="lg:col-span-5">
-          <h2 className="text-[clamp(1.9rem,3.4vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[var(--foreground)]">
-            A few good answers.
-          </h2>
-          <p className="mt-4 max-w-sm text-[15.5px] leading-[1.6] text-[var(--muted-foreground)]">
-            Confirmed details are answered directly; pending venue, schedule and
-            equipment items are transparently marked.
+    <section id="faq" className="border-t border-[var(--border)] bg-[var(--surface)] py-20 lg:py-28">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--subtle)]">
+            FAQ
           </p>
+          <h2 className="mt-3 text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[var(--foreground)]">
+            Everything you need to know
+          </h2>
         </div>
 
-        <div className="lg:col-span-7 divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+        <div className="mt-10 space-y-3">
           {GENERAL_FAQS.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div key={faq.question} className="py-5">
+              <div
+                key={faq.question}
+                className="rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden"
+              >
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 text-left focus-ring rounded-lg"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus-ring"
                 >
-                  <h3 className="text-[17px] font-medium text-[var(--foreground)]">
+                  <span className="text-[15.5px] font-medium text-[var(--foreground)]">
                     {faq.question}
-                  </h3>
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--ui-soft)] text-[var(--foreground)]">
-                    {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                   </span>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-[var(--subtle)] transition-transform duration-200 ${
+                      isOpen ? "rotate-180 text-[var(--foreground)]" : ""
+                    }`}
+                  />
                 </button>
                 {isOpen && (
-                  <div className="pt-3 pr-10 text-[15px] leading-[1.65] text-[var(--muted-foreground)]">
+                  <div className="border-t border-[var(--border)] px-5 pb-5 pt-3.5 text-[14.5px] leading-[1.65] text-[var(--muted-foreground)]">
                     <p>{faq.answer}</p>
                     {faq.statusNote && (
-                      <p className="mt-2 inline-block rounded-full bg-[var(--ui-soft)] px-3 py-1 text-[12px] text-[var(--ui-muted)]">
+                      <p className="mt-2 inline-block rounded-md bg-[var(--surface-muted)] px-2.5 py-1 font-mono text-[11px] text-[var(--subtle)]">
                         {faq.statusNote}
                       </p>
                     )}

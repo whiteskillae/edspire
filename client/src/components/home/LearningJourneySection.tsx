@@ -1,78 +1,84 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { LEARNING_JOURNEY } from "@/data/academy";
+import { ArrowRight, Calendar, Layers, Sparkles } from "lucide-react";
+
+const STEPS = [
+  {
+    number: "01",
+    icon: Calendar,
+    title: "Attend the AED 100 workshop",
+    description:
+      "Start with a proposed 3-hour live session featuring editing, VFX, camera, lighting and storytelling demonstrations plus open Q&A.",
+    cta: "Book workshop",
+    href: "/workshops/register",
+  },
+  {
+    number: "02",
+    icon: Layers,
+    title: "Choose your 4-week track",
+    description:
+      "Pick VFX & Animation, Video Editing, Cinematography or Film Direction. No advanced prior software experience is required.",
+    cta: "Compare tracks",
+    href: "/courses",
+  },
+  {
+    number: "03",
+    icon: Sparkles,
+    title: "Build & review your project",
+    description:
+      "Work through weekly guided exercises, receive instructor feedback and export your original foundation portfolio outcome.",
+    cta: "Start enrolment",
+    href: "/enrolment",
+  },
+];
 
 export function LearningJourneySection() {
   return (
-    <section
-      id="process"
-      className="bg-[var(--background)] py-20 lg:py-28"
-    >
-      <div className="mx-auto max-w-[1440px] px-6 lg:px-10 space-y-20">
-        {/* Split 1 */}
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6 space-y-6">
-            <h2 className="text-[clamp(1.9rem,3.4vw,2.85rem)] font-medium leading-[1.08] tracking-[-0.03em] text-[var(--foreground)]">
-              From a first thought
-              <br />
-              to a finished piece.
-            </h2>
-            <p className="max-w-lg text-[16px] leading-[1.65] text-[var(--muted-foreground)]">
-              Follow a clear progression designed for beginners—starting with
-              live demonstrations and finishing with your own reviewed creative
-              project.
-            </p>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {LEARNING_JOURNEY.map((item) => (
-                <div
-                  key={item.step}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--ui-soft)] p-4"
-                >
-                  <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
-                    {item.step}
-                  </span>
-                  <h3 className="mt-1 text-[15px] font-medium text-[var(--foreground)]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
+    <section id="how-it-works" className="bg-[var(--background)] py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--subtle)]">
+            How it works
+          </p>
+          <h2 className="mt-3 text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[var(--foreground)]">
+            From beginner to finished project
+          </h2>
+          <p className="mt-4 text-[16px] text-[var(--muted-foreground)]">
+            Three clear steps connecting our introductory workshop to hands-on
+            foundation training.
+          </p>
+        </div>
 
-          <div className="lg:col-span-6">
-            <div className="rounded-[28px] bg-[var(--canvas-surface)] p-5 sm:p-7 space-y-5">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-[var(--scene)]">
-                <Image
-                  src="/images/course-cinematography.jpg"
-                  alt="Prime lenses and soft lighting in a minimalist soundstage"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="flex items-center justify-between gap-4 px-1">
-                <div>
-                  <h3 className="text-[18px] font-medium text-[var(--ui-ink)]">
-                    Space to slow down.
-                  </h3>
-                  <p className="text-[13.5px] text-[var(--ui-muted)]">
-                    Hands-on demonstrations before independent practice.
-                  </p>
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {STEPS.map(({ number, icon: Icon, title, description, cta, href }) => (
+            <div
+              key={number}
+              className="flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-[var(--card)] p-7 shadow-[var(--soft-shadow)]"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--surface-muted)] text-[var(--foreground)]">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span className="font-mono text-[12px] font-medium text-[var(--subtle)]">
+                    {number}
+                  </span>
                 </div>
-                <Link
-                  href="/workshops"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--foreground)] text-[var(--background)] hover:opacity-85"
-                  aria-label="View workshop details"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                <h3 className="mt-6 text-[20px] font-semibold tracking-[-0.02em] text-[var(--foreground)]">
+                  {title}
+                </h3>
+                <p className="mt-2.5 text-[14.5px] leading-[1.65] text-[var(--muted-foreground)]">
+                  {description}
+                </p>
               </div>
+              <Link
+                href={href}
+                className="mt-7 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--foreground)] hover:opacity-70"
+              >
+                {cta}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

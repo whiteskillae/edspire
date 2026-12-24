@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteShell } from "@/components/layout/SiteShell";
 
-const instrumentSans = Instrument_Sans({
+const geistSans = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-instrument-sans",
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -16,11 +21,11 @@ export const metadata: Metadata = {
     template: "%s | EDSPIR Academy",
   },
   description:
-    "Create. Share. Refine. Practical, project-based training in filmmaking, VFX, animation, video editing and cinematography in the United Arab Emirates.",
+    "Turn your creativity into real skills. Practical, project-based training in filmmaking, VFX, animation, video editing and cinematography in the UAE.",
   openGraph: {
     title: "EDSPIR Academy — Learn. Create. Inspire.",
     description:
-      "Turn your creativity into real skills with four foundation programmes and an AED 100 introductory workshop.",
+      "Four practical 4-week foundation programmes and an AED 100 introductory live workshop in the UAE.",
     type: "website",
     locale: "en_AE",
   },
@@ -32,7 +37,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={instrumentSans.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-screen bg-[var(--background)] text-[var(--foreground)] font-sans antialiased">
         <SiteShell>{children}</SiteShell>
       </body>
