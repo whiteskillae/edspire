@@ -1,75 +1,101 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+
+const TABS = [
+  {
+    id: "beginners",
+    label: "Beginners & Students",
+    heading: "For every creative mind.",
+    body: "No advanced software experience required. Learn camera basics, timelines, compositing and storytelling from the ground up with guided exercises.",
+    points: [
+      "Step-by-step orientation in Week 1",
+      "Small practical assignments every week",
+      "Complete one portfolio-ready project outcome",
+    ],
+    image: "/images/course-direction.jpg",
+    ctaLabel: "Explore foundation tracks",
+    ctaHref: "/courses",
+  },
+  {
+    id: "creators",
+    label: "Creators & Freelancers",
+    heading: "Sharper workflows, cleaner output.",
+    body: "Bring structure to your content production—from pre-production shot lists and lighting choices to pacing, audio cleanup and colour grading.",
+    points: [
+      "Hands-on orientation across editing & VFX tools",
+      "Practical cinematography & directing workflows",
+      "Affordable AED 100 live preview workshop",
+    ],
+    image: "/images/course-editing.jpg",
+    ctaLabel: "Book the AED 100 workshop",
+    ctaHref: "/workshops/register",
+  },
+];
 
 export function IntroSection() {
+  const [active, setActive] = useState(TABS[0].id);
+  const tab = TABS.find((t) => t.id === active) || TABS[0];
+
   return (
-    <section className="border-b border-[var(--border)] bg-white py-20 lg:py-28">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
-        <div className="lg:col-span-6">
-          <div className="relative overflow-hidden rounded-[20px] border border-[var(--border)] bg-[#F3F1EC] shadow-[var(--shadow-card)]">
-            <div className="relative aspect-[4/3] w-full">
-              <Image
-                src="/images/course-direction.jpg"
-                alt="Film director clapperboard and storyboard sketches on a stone studio table"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="flex items-center justify-between border-t border-[var(--border)] bg-[#FAF9F6] px-5 py-3 text-[12px] text-[#52555A]">
-              <span className="font-mono uppercase tracking-[0.08em]">
-                Foundation-First Approach
-              </span>
-              <span className="font-mono text-[#767A82]">AED 100 Entry</span>
-            </div>
+    <section className="bg-[var(--background)] py-20 lg:py-28">
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
+        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+          <h2 className="text-[clamp(1.9rem,3.4vw,2.85rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[var(--foreground)]">
+            {tab.heading}
+          </h2>
+          <div className="inline-flex rounded-full border border-[var(--border)] bg-[var(--ui-soft)] p-1">
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setActive(t.id)}
+                className={`rounded-full px-4 py-2 text-[13.5px] font-medium transition-all focus-ring ${
+                  active === t.id
+                    ? "bg-[var(--ui-card)] text-[var(--foreground)] shadow-sm"
+                    : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        <div className="lg:col-span-6">
-          <SectionHeading
-            eyebrow="About EDSPIR Academy"
-            title="Where Creativity Meets Practical Learning"
-            description="EDSPIR Academy is a practical, affordable creative media and filmmaking academy in the United Arab Emirates. Built for students, aspiring filmmakers, social media creators, freelancers and beginners who want structured, hands-on foundations."
-          />
-
-          <p className="mt-4 text-[15.5px] leading-[1.7] text-[#52555A]">
-            Every foundation programme follows a clear four-week cycle combining
-            instructor-led demonstrations, guided exercises, weekly assignments
-            and a final creative project. We focus on honest, practical skill
-            building — without presenting short foundation courses as guaranteed
-            qualifications or placement promises.
-          </p>
-
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {[
-              { value: "4 Tracks", label: "Foundation launch catalogue" },
-              { value: "4 Weeks", label: "Proposed duration per course" },
-              { value: "AED 100", label: "Introductory live workshop" },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-xl border border-[var(--border)] bg-[#FAF9F6] p-4"
-              >
-                <p className="text-[20px] font-semibold tracking-[-0.02em] text-[#111214]">
-                  {item.value}
-                </p>
-                <p className="mt-1 text-[12.5px] leading-snug text-[#767A82]">
-                  {item.label}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8">
+        <div className="mt-10 grid grid-cols-1 items-center gap-10 rounded-[28px] bg-[var(--history-surface)] p-6 sm:p-10 lg:grid-cols-12 lg:p-12">
+          <div className="lg:col-span-6 space-y-6">
+            <p className="text-[17px] leading-[1.65] text-[var(--ui-ink)]">
+              {tab.body}
+            </p>
+            <ul className="space-y-3 text-[15px] text-[var(--ui-muted)]">
+              {tab.points.map((point) => (
+                <li key={point} className="flex items-center gap-3">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--ui-ink)] shrink-0" />
+                  {point}
+                </li>
+              ))}
+            </ul>
             <Link
-              href="/about"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-white px-5 py-2.5 text-[14px] font-medium text-[#111214] transition-colors hover:bg-[#F3F1EC] focus-ring"
+              href={tab.ctaHref}
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--foreground)] px-5 py-3 text-[14px] font-medium text-[var(--background)] hover:opacity-88 focus-ring"
             >
-              Learn More About EDSPIR
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              {tab.ctaLabel}
+              <ArrowRight className="h-4 w-4" />
             </Link>
+          </div>
+          <div className="lg:col-span-6">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-[var(--scene)]">
+              <Image
+                src={tab.image}
+                alt={tab.label}
+                fill
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
       </div>

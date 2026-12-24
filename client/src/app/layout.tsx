@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteShell } from "@/components/layout/SiteShell";
 
-const inter = Inter({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-instrument-sans",
   display: "swap",
 });
 
@@ -21,15 +16,7 @@ export const metadata: Metadata = {
     template: "%s | EDSPIR Academy",
   },
   description:
-    "Practical, project-based training in filmmaking, visual effects, animation, video editing and cinematography in the United Arab Emirates.",
-  keywords: [
-    "EDSPIR Academy",
-    "filmmaking academy UAE",
-    "video editing course UAE",
-    "cinematography course",
-    "VFX and animation course",
-    "film direction workshop",
-  ],
+    "Create. Share. Refine. Practical, project-based training in filmmaking, VFX, animation, video editing and cinematography in the United Arab Emirates.",
   openGraph: {
     title: "EDSPIR Academy — Learn. Create. Inspire.",
     description:
@@ -45,8 +32,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen bg-[var(--bg)] text-[var(--ink)] font-sans antialiased">
+    <html lang="en" className={instrumentSans.variable} suppressHydrationWarning>
+      <body className="min-h-screen bg-[var(--background)] text-[var(--foreground)] font-sans antialiased">
         <SiteShell>{children}</SiteShell>
       </body>
     </html>
