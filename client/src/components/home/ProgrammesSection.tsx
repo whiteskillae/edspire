@@ -14,7 +14,7 @@ export function ProgrammesSection() {
     filter === "All" ? COURSES : COURSES.filter((c) => c.category === filter);
 
   return (
-    <section id="programmes" className="border-t border-[var(--border)] bg-[var(--surface)]/70 backdrop-blur-[2px] py-20 lg:py-28">
+    <section id="programmes" className="border-t border-[var(--border)] bg-transparent py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">

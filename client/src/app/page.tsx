@@ -14,7 +14,7 @@ export default function HomePage() {
 
       {/* Subtle retro Dither Wave flowing beneath all lower homepage sections */}
       <div className="relative overflow-hidden bg-[var(--background)]">
-        <DitherWave className="opacity-80" />
+        <DitherWave className="opacity-100" />
         <div className="relative z-10">
           <WhyChooseSection />
           <LearningJourneySection />

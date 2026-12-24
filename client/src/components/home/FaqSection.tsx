@@ -8,7 +8,7 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="border-t border-[var(--border)] bg-[var(--surface)]/70 backdrop-blur-[2px] py-20 lg:py-28">
+    <section id="faq" className="border-t border-[var(--border)] bg-transparent py-20 lg:py-28">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--subtle)]">

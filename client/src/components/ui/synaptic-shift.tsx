@@ -8,9 +8,9 @@ interface SynapticShiftProps {
 }
 
 /**
- * Custom lightweight organic neural tendrils canvas ("Synaptic Shift").
- * Tuned specifically for a crisp LIGHT theme (with automatic dark mode support)
- * and respects prefers-reduced-motion.
+ * High-craft visible "Synaptic Shift" neural tendrils background.
+ * Designed specifically for a bright LIGHT theme with crisp lime + graphite
+ * glowing filaments and pulsing nodes (with full dark mode support).
  */
 export function SynapticShift({ className }: SynapticShiftProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -32,22 +32,24 @@ export function SynapticShift({ className }: SynapticShiftProps) {
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
-      width = parent.clientWidth;
-      height = parent.clientHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = parent.clientWidth || window.innerWidth;
+      height = parent.clientHeight || window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const tendrils = Array.from({ length: 14 }, (_, i) => ({
-      yBase: 0.1 + (i / 13) * 0.8,
-      amp: 26 + (i % 5) * 14,
-      freq: 0.0028 + (i % 4) * 0.0007,
-      speed: 0.45 + (i % 5) * 0.14,
-      phase: i * 0.9,
-      lime: i % 3 === 0,
-      width: 1.1 + (i % 3) * 0.55,
+    const tendrils = Array.from({ length: 18 }, (_, i) => ({
+      yBase: 0.06 + (i / 17) * 0.88,
+      amp: 28 + (i % 5) * 16,
+      freq: 0.0024 + (i % 4) * 0.0008,
+      speed: 0.55 + (i % 5) * 0.16,
+      phase: i * 0.82,
+      variant: i % 3 === 0 ? "lime" : i % 3 === 1 ? "emerald" : "slate",
+      width: i % 3 === 0 ? 2.2 : 1.35,
     }));
 
     const draw = (time: number) => {
@@ -56,84 +58,104 @@ export function SynapticShift({ className }: SynapticShiftProps) {
 
       ctx.clearRect(0, 0, width, height);
 
-      // Soft bright radial glow behind the center hero headline
-      const centerGlow = ctx.createRadialGradient(
+      // Clean luminous light-theme ambient wash
+      const wash = ctx.createRadialGradient(
+        width * 0.5,
+        height * 0.48,
+        30,
         width * 0.5,
         height * 0.5,
-        20,
-        width * 0.5,
-        height * 0.5,
-        Math.max(width, height) * 0.55
+        Math.max(width, height) * 0.65
       );
       if (isDark) {
-        centerGlow.addColorStop(0, "rgba(168, 217, 70, 0.12)");
-        centerGlow.addColorStop(0.55, "rgba(168, 217, 70, 0.03)");
-        centerGlow.addColorStop(1, "rgba(10, 10, 10, 0)");
+        wash.addColorStop(0, "rgba(168, 217, 70, 0.2)");
+        wash.addColorStop(0.55, "rgba(168, 217, 70, 0.06)");
+        wash.addColorStop(1, "rgba(10, 10, 10, 0)");
       } else {
-        centerGlow.addColorStop(0, "rgba(168, 217, 70, 0.16)");
-        centerGlow.addColorStop(0.45, "rgba(235, 245, 212, 0.22)");
-        centerGlow.addColorStop(1, "rgba(255, 255, 255, 0)");
+        wash.addColorStop(0, "rgba(168, 217, 70, 0.28)");
+        wash.addColorStop(0.42, "rgba(218, 240, 178, 0.36)");
+        wash.addColorStop(0.75, "rgba(241, 245, 249, 0.3)");
+        wash.addColorStop(1, "rgba(255, 255, 255, 0)");
       }
-      ctx.fillStyle = centerGlow;
+      ctx.fillStyle = wash;
       ctx.fillRect(0, 0, width, height);
 
-      const step = 20;
+      const step = 14;
       for (const tr of tendrils) {
-        ctx.beginPath();
         const y0 = tr.yBase * height;
+        const shift = reducedMotion ? 0 : t * tr.speed;
+        const pulse = reducedMotion
+          ? 0.85
+          : 0.65 + Math.sin(t * 1.3 + tr.phase) * 0.3;
 
+        ctx.beginPath();
         for (let x = 0; x <= width + step; x += step) {
-          const shift = reducedMotion ? 0 : t * tr.speed;
           const wave =
             Math.sin(x * tr.freq + shift + tr.phase) * tr.amp +
-            Math.cos(x * tr.freq * 1.9 - shift * 0.7 + tr.phase) * (tr.amp * 0.35);
+            Math.cos(x * tr.freq * 1.85 - shift * 0.72 + tr.phase) *
+              (tr.amp * 0.38);
           const y = y0 + wave;
-
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
 
-        const pulse = reducedMotion
-          ? 0.55
-          : 0.4 + Math.sin(t * 1.1 + tr.phase) * 0.25;
-
         ctx.lineWidth = tr.width;
-        if (tr.lime) {
+        ctx.lineCap = "round";
+
+        if (tr.variant === "lime") {
           ctx.strokeStyle = isDark
-            ? `rgba(168, 217, 70, ${(0.34 * pulse).toFixed(3)})`
-            : `rgba(128, 178, 32, ${(0.42 * pulse).toFixed(3)})`;
+            ? `rgba(168, 217, 70, ${(0.72 * pulse).toFixed(3)})`
+            : `rgba(116, 172, 18, ${(0.68 * pulse).toFixed(3)})`;
+        } else if (tr.variant === "emerald") {
+          ctx.strokeStyle = isDark
+            ? `rgba(74, 222, 128, ${(0.38 * pulse).toFixed(3)})`
+            : `rgba(16, 120, 82, ${(0.34 * pulse).toFixed(3)})`;
         } else {
           ctx.strokeStyle = isDark
-            ? `rgba(255, 255, 255, ${(0.12 * pulse).toFixed(3)})`
-            : `rgba(23, 23, 23, ${(0.11 * pulse).toFixed(3)})`;
+            ? `rgba(255, 255, 255, ${(0.22 * pulse).toFixed(3)})`
+            : `rgba(23, 23, 23, ${(0.22 * pulse).toFixed(3)})`;
         }
         ctx.stroke();
 
-        // Subtle glowing synaptic nodes pulsing along each tendril
-        if (tr.lime) {
-          const nodeCount = 3;
-          for (let n = 0; n < nodeCount; n++) {
+        // Glowing synaptic pulse nodes traveling across lime & emerald tendrils
+        if (tr.variant === "lime" || tr.variant === "emerald") {
+          const count = tr.variant === "lime" ? 3 : 2;
+          for (let n = 0; n < count; n++) {
             const nx =
-              (((n / nodeCount) + (reducedMotion ? 0.1 : t * 0.045 * tr.speed)) %
+              (((n / count) + (reducedMotion ? 0.15 : t * 0.055 * tr.speed)) %
                 1) *
               width;
-            const shift = reducedMotion ? 0 : t * tr.speed;
             const ny =
               y0 +
               Math.sin(nx * tr.freq + shift + tr.phase) * tr.amp +
-              Math.cos(nx * tr.freq * 1.9 - shift * 0.7 + tr.phase) *
-                (tr.amp * 0.35);
+              Math.cos(nx * tr.freq * 1.85 - shift * 0.72 + tr.phase) *
+                (tr.amp * 0.38);
 
+            // Outer halo
+            const halo = ctx.createRadialGradient(nx, ny, 1, nx, ny, 18);
+            halo.addColorStop(
+              0,
+              tr.variant === "lime"
+                ? "rgba(168, 217, 70, 0.55)"
+                : "rgba(16, 185, 129, 0.38)"
+            );
+            halo.addColorStop(1, "rgba(168, 217, 70, 0)");
+            ctx.fillStyle = halo;
             ctx.beginPath();
-            ctx.arc(nx, ny, 3.2, 0, Math.PI * 2);
-            ctx.fillStyle = isDark
-              ? "rgba(168, 217, 70, 0.7)"
-              : "rgba(136, 189, 34, 0.65)";
+            ctx.arc(nx, ny, 18, 0, Math.PI * 2);
             ctx.fill();
 
+            // Crisp core dot
             ctx.beginPath();
-            ctx.arc(nx, ny, 9, 0, Math.PI * 2);
-            ctx.fillStyle = "rgba(168, 217, 70, 0.18)";
+            ctx.arc(nx, ny, tr.variant === "lime" ? 3.5 : 2.6, 0, Math.PI * 2);
+            ctx.fillStyle =
+              tr.variant === "lime"
+                ? isDark
+                  ? "#a8d946"
+                  : "#5c8f0e"
+                : isDark
+                  ? "#34d399"
+                  : "#0f766e";
             ctx.fill();
           }
         }
@@ -158,7 +180,7 @@ export function SynapticShift({ className }: SynapticShiftProps) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className={cn("pointer-events-none absolute inset-0 h-full w-full", className)}
+      className={cn("pointer-events-none absolute inset-0 z-0 h-full w-full", className)}
     />
   );
 }

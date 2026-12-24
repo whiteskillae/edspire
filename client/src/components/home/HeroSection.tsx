@@ -34,10 +34,10 @@ export function HeroSection() {
   return (
     <section className="relative flex min-h-[calc(100vh-68px)] w-full flex-col items-center justify-center overflow-hidden bg-[var(--background)] px-4 py-24">
       {/* Light-theme Synaptic Shift neural tendrils background */}
-      <SynapticShift />
+      <SynapticShift className="z-0" />
 
       {/* Mouse-parallax floating editorial photography */}
-      <Floating sensitivity={-0.55} className="pointer-events-none h-full">
+      <Floating sensitivity={-0.55} className="pointer-events-none z-10 h-full">
         <FloatingElement
           depth={0.6}
           className="top-[18%] left-[2%] md:top-[28%] md:left-[3%]"
@@ -161,7 +161,7 @@ export function HeroSection() {
         </motion.h1>
 
         <motion.p
-          className="mt-7 max-w-xl rounded-2xl bg-[var(--background)]/75 px-4 py-2 text-[16px] leading-[1.65] text-[var(--muted-foreground)] backdrop-blur-sm sm:text-[18px]"
+          className="mt-7 max-w-xl text-[16px] leading-[1.65] text-[var(--foreground)]/80 sm:text-[18px]"
           animate={{ opacity: 1, y: 0 }}
           initial={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.35, ease: "easeOut", delay: 0.28 }}

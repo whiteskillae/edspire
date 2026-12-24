@@ -15,8 +15,8 @@ const BAYER_4X4 = [
 ];
 
 /**
- * Custom lightweight retro Bayer-dithered flowing wave background.
- * Subtle ambient texture designed to sit behind page sections cleanly.
+ * Clearly visible retro Bayer-dithered flowing wave background.
+ * Uses viewport-fixed or container-sized crisp pixel cells with light/dark support.
  */
 export function DitherWave({ className }: DitherWaveProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -31,52 +31,60 @@ export function DitherWave({ className }: DitherWaveProps) {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    const cell = 6;
+    const cell = 8;
     let animId = 0;
-    let cols = 0;
-    let rows = 0;
     let width = 0;
     let height = 0;
+    let cols = 0;
+    let rows = 0;
 
     const resize = () => {
       const parent = canvas.parentElement;
-      if (!parent) return;
-      width = parent.clientWidth;
-      height = parent.clientHeight;
+      width = parent?.clientWidth || window.innerWidth;
+      height = parent?.clientHeight || window.innerHeight;
       cols = Math.ceil(width / cell);
       rows = Math.ceil(height / cell);
       canvas.width = Math.max(1, width);
       canvas.height = Math.max(1, height);
     };
 
-    let lastFrame = 0;
+    let last = 0;
     const render = (time: number) => {
-      if (!reducedMotion && time - lastFrame < 50) {
+      if (!reducedMotion && time - last < 45) {
         animId = requestAnimationFrame(render);
         return;
       }
-      lastFrame = time;
+      last = time;
 
-      const t = time * 0.0007;
+      const t = time * 0.0009;
       const isDark = document.documentElement.classList.contains("dark");
 
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = isDark
-        ? "rgba(168, 217, 70, 0.14)"
-        : "rgba(23, 23, 23, 0.065)";
 
       for (let y = 0; y < rows; y++) {
-        const ny = y / rows;
+        const ny = y / Math.max(1, rows);
         for (let x = 0; x < cols; x++) {
-          const nx = x / cols;
-          const wave =
-            Math.sin(nx * 5.2 + t * 1.4 + Math.cos(ny * 3.4 - t)) * 0.5 + 0.5;
-          const wave2 =
-            Math.cos(ny * 6.5 - t * 0.9 + Math.sin(nx * 3.8 + t)) * 0.5 + 0.5;
-          const intensity = wave * 0.55 + wave2 * 0.45;
+          const nx = x / Math.max(1, cols);
+
+          const w1 =
+            Math.sin(nx * 6.5 + t * 1.6 + Math.cos(ny * 8.0 - t * 0.8)) * 0.5 +
+            0.5;
+          const w2 =
+            Math.cos(ny * 10.0 - t * 1.1 + Math.sin(nx * 4.5 + t * 1.2)) * 0.5 +
+            0.5;
+          const val = w1 * 0.55 + w2 * 0.45;
           const threshold = (BAYER_4X4[y % 4][x % 4] + 0.5) / 16;
 
-          if (intensity > threshold + 0.34) {
+          if (val > threshold + 0.2) {
+            if (val > 0.78) {
+              ctx.fillStyle = isDark
+                ? "rgba(168, 217, 70, 0.34)"
+                : "rgba(132, 189, 28, 0.32)";
+            } else {
+              ctx.fillStyle = isDark
+                ? "rgba(255, 255, 255, 0.12)"
+                : "rgba(23, 23, 23, 0.14)";
+            }
             ctx.fillRect(x * cell, y * cell, cell - 2, cell - 2);
           }
         }
@@ -89,10 +97,13 @@ export function DitherWave({ className }: DitherWaveProps) {
 
     resize();
     render(0);
+    const ro = new ResizeObserver(resize);
+    if (canvas.parentElement) ro.observe(canvas.parentElement);
     window.addEventListener("resize", resize);
 
     return () => {
       cancelAnimationFrame(animId);
+      ro.disconnect();
       window.removeEventListener("resize", resize);
     };
   }, []);
@@ -101,7 +112,7 @@ export function DitherWave({ className }: DitherWaveProps) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className={cn("pointer-events-none absolute inset-0 h-full w-full", className)}
+      className={cn("pointer-events-none absolute inset-0 z-0 h-full w-full", className)}
     />
   );
 }
