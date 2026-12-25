@@ -13,7 +13,7 @@ export default function HomePage() {
       <HeroSection />
 
       {/* Subtle retro Dither Wave flowing beneath all lower homepage sections */}
-      <div className="relative overflow-hidden bg-[var(--background)]">
+      <div className="relative overflow-x-clip bg-[var(--background)]">
         <DitherWave className="opacity-100" />
         <div className="relative z-10">
           <WhyChooseSection />
