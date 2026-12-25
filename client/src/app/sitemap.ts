@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/workshops",
     "/workshops/register",
     "/gallery",
+    "/blogs",
     "/contact",
     "/enrolment",
     "/payment",
