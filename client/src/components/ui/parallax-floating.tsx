@@ -8,8 +8,6 @@ import {
   useEffect,
   useRef,
 } from "react";
-import { useAnimationFrame } from "motion/react";
-
 import { cn } from "@/lib/utils";
 import { useMousePositionRef } from "@/hooks/use-mouse-position-ref";
 
@@ -31,7 +29,7 @@ const Floating = ({
   children,
   className,
   sensitivity = 1,
-  easingFactor = 0.05,
+  easingFactor = 0.08,
   ...props
 }: FloatingProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -62,24 +60,55 @@ const Floating = ({
     elementsMap.current.delete(id);
   }, []);
 
-  useAnimationFrame(() => {
-    if (!containerRef.current) return;
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    elementsMap.current.forEach((data) => {
-      const strength = (data.depth * sensitivity) / 20;
+    let rafId = 0;
+    let visible = true;
 
-      const newTargetX = mousePositionRef.current.x * strength;
-      const newTargetY = mousePositionRef.current.y * strength;
+    const tick = () => {
+      if (!visible) {
+        rafId = 0;
+        return;
+      }
 
-      const dx = newTargetX - data.currentPosition.x;
-      const dy = newTargetY - data.currentPosition.y;
+      elementsMap.current.forEach((data) => {
+        const strength = (data.depth * sensitivity) / 24;
+        const targetX = mousePositionRef.current.x * strength;
+        const targetY = mousePositionRef.current.y * strength;
+        const dx = targetX - data.currentPosition.x;
+        const dy = targetY - data.currentPosition.y;
 
-      data.currentPosition.x += dx * easingFactor;
-      data.currentPosition.y += dy * easingFactor;
+        if (Math.abs(dx) > 0.08 || Math.abs(dy) > 0.08) {
+          data.currentPosition.x += dx * easingFactor;
+          data.currentPosition.y += dy * easingFactor;
+          data.element.style.transform = `translate3d(${data.currentPosition.x.toFixed(2)}px, ${data.currentPosition.y.toFixed(2)}px, 0)`;
+        }
+      });
 
-      data.element.style.transform = `translate3d(${data.currentPosition.x}px, ${data.currentPosition.y}px, 0)`;
-    });
-  });
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !rafId) {
+          rafId = requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.01 }
+    );
+
+    io.observe(el);
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      io.disconnect();
+    };
+  }, [sensitivity, easingFactor, mousePositionRef]);
 
   return (
     <FloatingContext.Provider value={{ registerElement, unregisterElement }}>
@@ -118,9 +147,7 @@ export const FloatingElement = ({
     }
 
     const id = idRef.current;
-    const nonNullDepth = depth ?? 0.01;
-
-    context.registerElement(id, elementRef.current, nonNullDepth);
+    context.registerElement(id, elementRef.current, depth ?? 0.01);
     return () => context.unregisterElement(id);
   }, [depth, context]);
 

@@ -1054,7 +1054,7 @@ export function ProcessStepper({
 
           <div
             aria-live="polite"
-            className="mt-4 grid w-full rounded-[28px] border border-border bg-background/95 p-3 shadow-[var(--soft-shadow)] backdrop-blur-sm"
+            className="mt-4 grid w-full rounded-[28px] border border-border bg-background/95 p-3 shadow-[var(--soft-shadow)]"
           >
             {list.map((s, i) => {
               const on = i === active;
