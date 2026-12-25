@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 interface LogoProps {
@@ -9,28 +10,39 @@ export function Logo({ compact = false, dark = false }: LogoProps) {
   return (
     <Link
       href="/"
-      className="inline-flex items-center gap-2.5 focus-ring rounded-lg group"
+      className="inline-flex items-center gap-2.5 focus-ring rounded-xl group"
       aria-label="EDSPIR Academy Home"
     >
       <span
-        className={`relative flex h-8 w-8 items-center justify-center rounded-lg border transition-transform duration-200 group-hover:scale-[1.04] ${
-          dark
-            ? "bg-white text-[#0a0a0a] border-white/15"
-            : "bg-[#171717] text-white border-[#171717]"
+        className={`relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border transition-transform duration-200 group-hover:scale-[1.04] bg-white ${
+          dark ? "border-white/20" : "border-[var(--border)]"
         }`}
       >
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M2.5 3.5H13.5V5.7H5V7.1H11.5V9.2H5V10.6H13.5V12.8H2.5V3.5Z" fill="currentColor" />
-          <circle cx="13" cy="8.15" r="1.45" fill="#a8d946" />
-        </svg>
+        <Image
+          src="/images/Logo-01.jpg.jpeg"
+          alt="EDSPIR Academy logo"
+          width={80}
+          height={80}
+          priority
+          className="h-full w-full object-cover object-center scale-[1.85]"
+        />
       </span>
       {!compact && (
-        <span
-          className={`text-[15.5px] font-semibold tracking-[-0.03em] ${
-            dark ? "text-white" : "text-[var(--foreground)]"
-          }`}
-        >
-          edspir<span className="text-[#a8d946]">.</span>
+        <span className="flex flex-col leading-none">
+          <span
+            className={`text-[15.5px] font-semibold tracking-[-0.025em] ${
+              dark ? "text-white" : "text-[var(--foreground)]"
+            }`}
+          >
+            EDSPIR
+          </span>
+          <span
+            className={`mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.18em] ${
+              dark ? "text-white/60" : "text-[var(--subtle)]"
+            }`}
+          >
+            Academy
+          </span>
         </span>
       )}
     </Link>
