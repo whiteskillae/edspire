@@ -39,7 +39,7 @@ interface AuthRequest extends Request {
 
 function sanitizeUser(user: IUser) {
   return {
-    id: user._id.toString(),
+    id: String(user._id),
     fullName: user.fullName,
     email: user.email,
     phone: user.phone || "",
@@ -54,7 +54,7 @@ function sanitizeUser(user: IUser) {
 }
 
 function signToken(user: IUser) {
-  return jwt.sign({ sub: user._id.toString(), role: user.role }, JWT_SECRET, {
+  return jwt.sign({ sub: String(user._id), role: user.role }, JWT_SECRET, {
     expiresIn: "7d",
   });
 }
