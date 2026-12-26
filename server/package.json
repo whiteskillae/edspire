@@ -5,7 +5,7 @@
   "description": "EDSPIR Academy Backend API (Express, TypeScript, MongoDB/Mongoose) — Render ready",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "tsc",
+    "build": "npm install --include=dev && tsc",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit"
   },
