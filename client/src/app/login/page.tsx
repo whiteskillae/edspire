@@ -5,7 +5,16 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, Loader2 } from "lucide-react";
+import {
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Loader2,
+  Lock,
+  Mail,
+  ShieldCheck,
+  User,
+} from "lucide-react";
 import { Logo } from "@/components/layout/Logo";
 import { loginSchema, LoginFormValues } from "@/lib/validation";
 import { apiFetch, setToken, StudentUser } from "@/lib/api";
@@ -36,6 +45,7 @@ export default function LoginPage() {
   const googleBtnRef = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [fullName, setFullName] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -138,7 +148,7 @@ export default function LoginPage() {
   };
 
   const inputClass =
-    "mt-1.5 block w-full rounded-xl border border-[var(--border-strong)] bg-[var(--background)] px-3.5 py-2.5 text-[14.5px] text-[var(--foreground)] placeholder:text-[var(--subtle)] focus:border-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[#a8d946]/40";
+    "block w-full rounded-xl border border-[var(--border-strong)] bg-[var(--background)] pl-10 pr-4 py-2.5 text-[14.5px] text-[var(--foreground)] placeholder:text-[var(--subtle)] focus:border-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[#a8d946]/40";
 
   return (
     <div className="min-h-[calc(100vh-68px)] bg-[var(--background)]">
@@ -154,7 +164,7 @@ export default function LoginPage() {
               <p className="mt-1.5 text-[14.5px] text-[var(--muted-foreground)]">
                 {mode === "signin"
                   ? "Sign in with Google or your email to access your student dashboard."
-                  : "Register once, complete your student profile and open your dashboard."}
+                  : "Register once, complete your profile and unlock your dashboard."}
               </p>
             </div>
 
@@ -178,7 +188,7 @@ export default function LoginPage() {
               ))}
             </div>
 
-            {/* Google OAuth Only */}
+            {/* Google OAuth */}
             <div className="flex flex-col items-center">
               {GOOGLE_CLIENT_ID ? (
                 <div ref={googleBtnRef} className="w-full flex justify-center" />
@@ -214,32 +224,38 @@ export default function LoginPage() {
             <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
               {mode === "signup" && (
                 <div>
-                  <label htmlFor="signup-name" className="block text-[13.5px] font-medium text-[var(--foreground)]">
+                  <label htmlFor="signup-name" className="block text-[13.5px] font-medium text-[var(--foreground)] mb-1.5">
                     Full name
                   </label>
-                  <input
-                    id="signup-name"
-                    type="text"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Your full name"
-                    className={inputClass}
-                  />
+                  <div className="relative">
+                    <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--subtle)]" />
+                    <input
+                      id="signup-name"
+                      type="text"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="Your full name"
+                      className={inputClass}
+                    />
+                  </div>
                 </div>
               )}
 
               <div>
-                <label htmlFor="login-email" className="block text-[13.5px] font-medium text-[var(--foreground)]">
+                <label htmlFor="login-email" className="block text-[13.5px] font-medium text-[var(--foreground)] mb-1.5">
                   Email address
                 </label>
-                <input
-                  id="login-email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  {...register("email")}
-                  className={inputClass}
-                />
+                <div className="relative">
+                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--subtle)]" />
+                  <input
+                    id="login-email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="you@example.com"
+                    {...register("email")}
+                    className={inputClass}
+                  />
+                </div>
                 {errors.email && (
                   <p className="mt-1 text-[12.5px] text-red-600 dark:text-red-400">
                     {errors.email.message}
@@ -248,17 +264,28 @@ export default function LoginPage() {
               </div>
 
               <div>
-                <label htmlFor="login-password" className="block text-[13.5px] font-medium text-[var(--foreground)]">
+                <label htmlFor="login-password" className="block text-[13.5px] font-medium text-[var(--foreground)] mb-1.5">
                   Password
                 </label>
-                <input
-                  id="login-password"
-                  type="password"
-                  autoComplete={mode === "signin" ? "current-password" : "new-password"}
-                  placeholder="••••••••"
-                  {...register("password")}
-                  className={inputClass}
-                />
+                <div className="relative">
+                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--subtle)]" />
+                  <input
+                    id="login-password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete={mode === "signin" ? "current-password" : "new-password"}
+                    placeholder="••••••••"
+                    {...register("password")}
+                    className={`${inputClass} pr-10`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--subtle)] hover:text-[var(--foreground)]"
+                  >
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
+                </div>
                 {errors.password && (
                   <p className="mt-1 text-[12.5px] text-red-600 dark:text-red-400">
                     {errors.password.message}
@@ -282,6 +309,11 @@ export default function LoginPage() {
                 {!loading && <ArrowRight className="h-4 w-4" />}
               </button>
             </form>
+
+            <p className="flex items-center justify-center gap-1.5 text-[12px] text-[var(--subtle)]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#5c8f0e]" />
+              Secured with hashed passwords &amp; verified Google tokens
+            </p>
           </div>
         </div>
 
