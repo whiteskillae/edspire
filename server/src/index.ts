@@ -87,12 +87,21 @@ const loginSchema = z.object({
 });
 
 const profileSchema = z.object({
-  fullName: z.string().trim().min(2, "Full name is required."),
-  phone: z.string().trim().min(7, "Phone number is required."),
-  city: z.string().trim().min(2, "City / Emirate is required."),
-  preferredProgramme: z.string().trim().min(1, "Select a programme."),
-  experienceLevel: z.string().trim().min(1, "Select your experience level."),
-  goals: z.string().trim().max(600).optional(),
+  fullName: z.string().trim().min(2, "Full name must be at least 2 characters.").max(100),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^\+?[0-9\s\-()]{7,20}$/, "Enter a valid phone number with country code."),
+  city: z.string().trim().min(2, "City / Emirate is required.").max(80),
+  preferredProgramme: z.enum([
+    "vfx-animation",
+    "video-editing",
+    "cinematography",
+    "film-direction",
+    "intro-workshop",
+  ]),
+  experienceLevel: z.enum(["Beginner", "Intermediate", "Creator"]),
+  goals: z.string().trim().max(600, "Goals must be under 600 characters.").optional(),
 });
 
 // Health
@@ -188,13 +197,24 @@ app.post("/api/v1/auth/google", async (req: Request, res: Response) => {
     const googleData = (await verifyRes.json()) as {
       sub?: string;
       email?: string;
+      email_verified?: string | boolean;
       name?: string;
       picture?: string;
       aud?: string;
     };
 
-    if (!googleData.email || !googleData.sub) {
-      res.status(401).json({ error: "Google account email not verified." });
+    const expectedClientId = process.env.GOOGLE_CLIENT_ID;
+    if (expectedClientId && googleData.aud !== expectedClientId) {
+      res.status(401).json({ error: "Google token audience mismatch." });
+      return;
+    }
+
+    const emailVerified =
+      googleData.email_verified === true ||
+      googleData.email_verified === "true";
+
+    if (!googleData.email || !googleData.sub || !emailVerified) {
+      res.status(401).json({ error: "Google account email is not verified." });
       return;
     }
 

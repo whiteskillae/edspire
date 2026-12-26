@@ -7,11 +7,19 @@ import { Logo } from "@/components/layout/Logo";
 import { COURSES } from "@/data/academy";
 import { apiFetch, getToken, StudentUser } from "@/lib/api";
 
+interface FieldErrors {
+  fullName?: string;
+  phone?: string;
+  city?: string;
+  goals?: string;
+}
+
 export default function OnboardingPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -42,20 +50,40 @@ export default function OnboardingPage() {
       .finally(() => setLoading(false));
   }, [router]);
 
+  const validate = (): boolean => {
+    const next: FieldErrors = {};
+    if (fullName.trim().length < 2) {
+      next.fullName = "Full name must be at least 2 characters.";
+    }
+    if (!/^\+?[0-9\s\-()]{7,20}$/.test(phone.trim())) {
+      next.phone = "Enter a valid phone number (e.g. +971 50 000 0000).";
+    }
+    if (city.trim().length < 2) {
+      next.city = "Please enter your city or emirate.";
+    }
+    if (goals.length > 600) {
+      next.goals = "Learning goals must be under 600 characters.";
+    }
+    setFieldErrors(next);
+    return Object.keys(next).length === 0;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    if (!validate()) return;
+
     setSaving(true);
     try {
       await apiFetch<{ user: StudentUser }>("/student/profile", {
         method: "PUT",
         body: JSON.stringify({
-          fullName,
-          phone,
-          city,
+          fullName: fullName.trim(),
+          phone: phone.trim(),
+          city: city.trim(),
           preferredProgramme,
           experienceLevel,
-          goals,
+          goals: goals.trim(),
         }),
       });
       router.push("/dashboard");
@@ -88,17 +116,18 @@ export default function OnboardingPage() {
             Complete your student profile
           </h1>
           <p className="text-[14.5px] text-[var(--muted-foreground)]">
-            A few required details before we open your personal dashboard.
+            All required details must be validated before opening your dashboard.
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit}
+          noValidate
           className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 shadow-[var(--soft-shadow)] space-y-5"
         >
           <div>
             <label htmlFor="ob-name" className="block text-[13.5px] font-medium text-[var(--foreground)]">
-              Full name *
+              Full name <span className="text-red-500">*</span>
             </label>
             <input
               id="ob-name"
@@ -108,12 +137,17 @@ export default function OnboardingPage() {
               placeholder="Your full name"
               className={inputClass}
             />
+            {fieldErrors.fullName && (
+              <p className="mt-1 text-[12.5px] text-red-600 dark:text-red-400">
+                {fieldErrors.fullName}
+              </p>
+            )}
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="ob-phone" className="block text-[13.5px] font-medium text-[var(--foreground)]">
-                Phone number (with country code) *
+                Phone number <span className="text-red-500">*</span>
               </label>
               <input
                 id="ob-phone"
@@ -124,11 +158,16 @@ export default function OnboardingPage() {
                 placeholder="+971 50 000 0000"
                 className={inputClass}
               />
+              {fieldErrors.phone && (
+                <p className="mt-1 text-[12.5px] text-red-600 dark:text-red-400">
+                  {fieldErrors.phone}
+                </p>
+              )}
             </div>
 
             <div>
               <label htmlFor="ob-city" className="block text-[13.5px] font-medium text-[var(--foreground)]">
-                City / Emirate *
+                City / Emirate <span className="text-red-500">*</span>
               </label>
               <input
                 id="ob-city"
@@ -138,13 +177,18 @@ export default function OnboardingPage() {
                 placeholder="e.g. Dubai, Sharjah, Abu Dhabi"
                 className={inputClass}
               />
+              {fieldErrors.city && (
+                <p className="mt-1 text-[12.5px] text-red-600 dark:text-red-400">
+                  {fieldErrors.city}
+                </p>
+              )}
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="ob-prog" className="block text-[13.5px] font-medium text-[var(--foreground)]">
-                Preferred programme *
+                Preferred programme <span className="text-red-500">*</span>
               </label>
               <select
                 id="ob-prog"
@@ -163,7 +207,7 @@ export default function OnboardingPage() {
 
             <div>
               <label htmlFor="ob-exp" className="block text-[13.5px] font-medium text-[var(--foreground)]">
-                Experience level *
+                Experience level <span className="text-red-500">*</span>
               </label>
               <select
                 id="ob-exp"
@@ -190,6 +234,11 @@ export default function OnboardingPage() {
               placeholder="What do you want to create or learn?"
               className={inputClass}
             />
+            {fieldErrors.goals && (
+              <p className="mt-1 text-[12.5px] text-red-600 dark:text-red-400">
+                {fieldErrors.goals}
+              </p>
+            )}
           </div>
 
           {error && (
